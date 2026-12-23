@@ -14,21 +14,20 @@
 <form method="POST" action="/findings">
     <div class="mb-3">
         <label for="title" class="form-label">Title</label>
-        <input type="text" id="title" name="title" class="form-control" maxlength="150" required>
+        <input type="text" id="title" name="title" class="form-control" maxlength="150" value="<?= htmlspecialchars($finding->title ?? '') ?>" required>
     </div>
 
     <div class="mb-3">
         <label for="description" class="form-label">Description</label>
-        <textarea id="description" name="description" class="form-control" rows="4" required></textarea>
+        <textarea id="description" name="description" class="form-control" rows="4" required><?= htmlspecialchars($finding->description ?? '') ?></textarea>
     </div>
 
     <div class="mb-3">
         <label for="severity" class="form-label">Severity</label>
         <select id="severity" name="severity" class="form-select" required>
-            <option value="critical">Critical</option>
-            <option value="high">High</option>
-            <option value="medium">Medium</option>
-            <option value="low">Low</option>
+            <?php foreach (['critical', 'high', 'medium', 'low'] as $severity): ?>
+                <option value="<?= $severity ?>" <?= ($finding->severity ?? '') === $severity ? 'selected' : '' ?>><?= ucfirst($severity) ?></option>
+            <?php endforeach; ?>
         </select>
     </div>
 
@@ -36,7 +35,7 @@
         <label for="asset_id" class="form-label">Asset</label>
         <select id="asset_id" name="asset_id" class="form-select" required>
             <?php foreach ($assets as $asset): ?>
-                <option value="<?= $asset->id ?>"><?= htmlspecialchars($asset->name) ?></option>
+                <option value="<?= $asset->id ?>" <?= ($finding->asset_id ?? null) === $asset->id ? 'selected' : '' ?>><?= htmlspecialchars($asset->name) ?></option>
             <?php endforeach; ?>
         </select>
     </div>
