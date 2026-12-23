@@ -38,10 +38,17 @@ $severityColors = [
                 <td><?= ucfirst(str_replace('_', ' ', $finding->status)) ?></td>
                 <td><?= htmlspecialchars($finding->deadline) ?></td>
                 <td>
-                    <a href="/findings/<?= $finding->id ?>/edit" class="btn btn-sm btn-outline-primary">
-                        Edit<span class="visually-hidden"> <?= htmlspecialchars($finding->title) ?></span>
-                    </a>
-                </td>
+    <div class="d-flex gap-2">
+        <a href="/findings/<?= $finding->id ?>/edit" class="btn btn-sm btn-outline-primary">
+            Edit<span class="visually-hidden"> <?= htmlspecialchars($finding->title) ?></span>
+        </a>
+        <form method="POST" action="/findings/<?= $finding->id ?>/delete" onsubmit="return confirm('Delete this finding?');">
+            <button type="submit" class="btn btn-sm btn-outline-danger">
+                Delete<span class="visually-hidden"> <?= htmlspecialchars($finding->title) ?></span>
+            </button>
+        </form>
+    </div>
+</td>
             </tr>
         <?php endforeach; ?>
     </tbody>

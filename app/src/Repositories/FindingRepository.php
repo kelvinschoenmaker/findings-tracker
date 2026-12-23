@@ -64,4 +64,10 @@ class FindingRepository extends Repository
             'id' => $finding->id,
         ]);
     }
+
+    public function delete(int $id): void
+    {
+        $statement = $this->pdo->prepare('DELETE FROM findings WHERE id = :id');
+        $statement->execute(['id' => $id]);
+    }
 }

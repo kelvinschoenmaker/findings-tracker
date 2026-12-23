@@ -23,6 +23,7 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('POST', '/findings', ['App\Controllers\FindingController', 'store']);
     $r->addRoute('GET', '/findings/{id:\d+}/edit', ['App\Controllers\FindingController', 'edit']);
     $r->addRoute('POST', '/findings/{id:\d+}/edit', ['App\Controllers\FindingController', 'update']);
+    $r->addRoute('POST', '/findings/{id:\d+}/delete', ['App\Controllers\FindingController', 'delete']);
 });
 
 /**

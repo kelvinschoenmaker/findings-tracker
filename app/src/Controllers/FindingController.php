@@ -83,6 +83,14 @@ class FindingController
         exit;
     }
 
+    public function delete($vars = [])
+    {
+        $this->findingService->delete((int) $vars['id']);
+
+        header('Location: /findings');
+        exit;
+    }
+
     private function fillFromForm(Finding $finding): void
     {
         $finding->title = $_POST['title'] ?? '';

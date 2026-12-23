@@ -44,6 +44,11 @@ class FindingService
         $this->findingRepository->update($finding);
     }
 
+    public function delete(int $id): void
+    {
+        $this->findingRepository->delete($id);
+    }
+
     public function validate(Finding $finding): array
     {
         $errors = [];
