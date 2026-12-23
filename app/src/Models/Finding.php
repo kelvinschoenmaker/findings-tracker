@@ -15,4 +15,6 @@ class Finding
     public ?string $closed_at = null;
     public ?string $created_at = null;
     public ?string $updated_at = null;
+    public ?string $asset_name = null;
+    public ?string $assignee_name = null;
 }
