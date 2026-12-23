@@ -2,9 +2,9 @@
 
 namespace App\Controllers;
 
+use App\Models\Finding;
 use App\Services\AssetService;
 use App\Services\FindingService;
-use App\Models\Finding;
 
 class FindingController
 {
@@ -26,30 +26,81 @@ class FindingController
 
     public function create($vars = [])
     {
-        $assets = $this->assetService->getAll();
-
-        require __DIR__ . '/../Views/findings/create.php';
+        $this->showForm('Add finding', '/findings');
     }
 
     public function store($vars = [])
     {
-    $finding = new Finding();
-    $finding->title = $_POST['title'];
-    $finding->description = $_POST['description'];
-    $finding->severity = $_POST['severity'];
-    $finding->asset_id = (int) $_POST['asset_id'];
+        $finding = new Finding();
+        $this->fillFromForm($finding);
 
-    $errors = $this->findingService->validate($finding);
+        $errors = $this->findingService->validate($finding);
 
-    if ($errors) {
-    $assets = $this->assetService->getAll();
-    require __DIR__ . '/../Views/findings/create.php';
-    return;
+        if ($errors) {
+            $this->showForm('Add finding', '/findings', $finding, $errors);
+            return;
+        }
+
+        $this->findingService->create($finding);
+
+        header('Location: /findings');
+        exit;
     }
 
-    $this->findingService->create($finding);
+    public function edit($vars = [])
+    {
+        $finding = $this->findingService->getById((int) $vars['id']);
 
-    header('Location: /findings');
-    exit;
+        if ($finding === null) {
+            $this->showNotFound();
+            return;
+        }
+
+        $this->showForm('Edit finding', "/findings/$finding->id/edit", $finding);
+    }
+
+    public function update($vars = [])
+    {
+        $finding = $this->findingService->getById((int) $vars['id']);
+
+        if ($finding === null) {
+            $this->showNotFound();
+            return;
+        }
+
+        $this->fillFromForm($finding);
+
+        $errors = $this->findingService->validate($finding);
+
+        if ($errors) {
+            $this->showForm('Edit finding', "/findings/$finding->id/edit", $finding, $errors);
+            return;
+        }
+
+        $this->findingService->update($finding);
+
+        header('Location: /findings');
+        exit;
+    }
+
+    private function fillFromForm(Finding $finding): void
+    {
+        $finding->title = $_POST['title'] ?? '';
+        $finding->description = $_POST['description'] ?? '';
+        $finding->severity = $_POST['severity'] ?? '';
+        $finding->asset_id = (int) ($_POST['asset_id'] ?? 0);
+    }
+
+    private function showForm(string $title, string $action, ?Finding $finding = null, array $errors = []): void
+    {
+        $assets = $this->assetService->getAll();
+
+        require __DIR__ . '/../Views/findings/form.php';
+    }
+
+    private function showNotFound(): void
+    {
+        http_response_code(404);
+        echo 'Finding not found';
     }
 }

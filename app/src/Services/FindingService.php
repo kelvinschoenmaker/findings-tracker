@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
-use App\Repositories\FindingRepository;
 use App\Models\Finding;
+use App\Repositories\FindingRepository;
 
 class FindingService
 {
@@ -21,30 +21,52 @@ class FindingService
         return $this->findingRepository->getAll();
     }
 
+    public function getById(int $id): ?Finding
+    {
+        return $this->findingRepository->getById($id);
+    }
+
     public function create(Finding $finding): void
     {
-    $days = self::DEADLINE_DAYS[$finding->severity];
-    $finding->deadline = date('Y-m-d', strtotime("+$days days"));
+        $finding->deadline = $this->calculateDeadline($finding->severity, 'now');
 
-    $this->findingRepository->create($finding);
+        $this->findingRepository->create($finding);
+    }
+
+    public function update(Finding $finding): void
+    {
+        $existing = $this->findingRepository->getById($finding->id);
+
+        if ($existing->severity !== $finding->severity) {
+            $finding->deadline = $this->calculateDeadline($finding->severity, $existing->created_at);
+        }
+
+        $this->findingRepository->update($finding);
     }
 
     public function validate(Finding $finding): array
     {
-    $errors = [];
+        $errors = [];
 
-    if (trim($finding->title) === '') {
-        $errors[] = 'Title is required.';
+        if (trim($finding->title) === '') {
+            $errors[] = 'Title is required.';
+        }
+
+        if (trim($finding->description) === '') {
+            $errors[] = 'Description is required.';
+        }
+
+        if (!array_key_exists($finding->severity, self::DEADLINE_DAYS)) {
+            $errors[] = 'Choose a valid severity.';
+        }
+
+        return $errors;
     }
 
-    if (trim($finding->description) === '') {
-        $errors[] = 'Description is required.';
-    }
+    private function calculateDeadline(string $severity, string $startDate): string
+    {
+        $days = self::DEADLINE_DAYS[$severity];
 
-    if (!array_key_exists($finding->severity, self::DEADLINE_DAYS)) {
-        $errors[] = 'Choose a valid severity.';
-    }
-
-    return $errors;
+        return date('Y-m-d', strtotime("+$days days", strtotime($startDate)));
     }
 }

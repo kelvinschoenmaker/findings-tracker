@@ -1,7 +1,6 @@
-<?php $title = 'Add finding'; ?>
 <?php require __DIR__ . '/../partials/header.php'; ?>
 
-<h1>Add finding</h1>
+<h1><?= htmlspecialchars($title) ?></h1>
 
 <?php if (!empty($errors)): ?>
     <div class="alert alert-danger" role="alert">
@@ -11,7 +10,7 @@
     </div>
 <?php endif; ?>
 
-<form method="POST" action="/findings">
+<form method="POST" action="<?= htmlspecialchars($action) ?>">
     <div class="mb-3">
         <label for="title" class="form-label">Title</label>
         <input type="text" id="title" name="title" class="form-control" maxlength="150" value="<?= htmlspecialchars($finding->title ?? '') ?>" required>
