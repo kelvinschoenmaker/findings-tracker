@@ -3,6 +3,14 @@
 
 <h1>Add finding</h1>
 
+<?php if (!empty($errors)): ?>
+    <div class="alert alert-danger" role="alert">
+        <?php foreach ($errors as $error): ?>
+            <p class="mb-0"><?= htmlspecialchars($error) ?></p>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>
+
 <form method="POST" action="/findings">
     <div class="mb-3">
         <label for="title" class="form-label">Title</label>

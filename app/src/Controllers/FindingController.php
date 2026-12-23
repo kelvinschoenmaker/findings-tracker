@@ -39,6 +39,14 @@ class FindingController
     $finding->severity = $_POST['severity'];
     $finding->asset_id = (int) $_POST['asset_id'];
 
+    $errors = $this->findingService->validate($finding);
+
+    if ($errors) {
+    $assets = $this->assetService->getAll();
+    require __DIR__ . '/../Views/findings/create.php';
+    return;
+    }
+
     $this->findingService->create($finding);
 
     header('Location: /findings');

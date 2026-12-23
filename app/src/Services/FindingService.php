@@ -28,4 +28,23 @@ class FindingService
 
     $this->findingRepository->create($finding);
     }
+
+    public function validate(Finding $finding): array
+    {
+    $errors = [];
+
+    if (trim($finding->title) === '') {
+        $errors[] = 'Title is required.';
+    }
+
+    if (trim($finding->description) === '') {
+        $errors[] = 'Description is required.';
+    }
+
+    if (!array_key_exists($finding->severity, self::DEADLINE_DAYS)) {
+        $errors[] = 'Choose a valid severity.';
+    }
+
+    return $errors;
+    }
 }
