@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Services\AssetService;
 use App\Services\FindingService;
+use App\Models\Finding;
 
 class FindingController
 {
@@ -28,5 +29,19 @@ class FindingController
         $assets = $this->assetService->getAll();
 
         require __DIR__ . '/../Views/findings/create.php';
+    }
+
+    public function store($vars = [])
+    {
+    $finding = new Finding();
+    $finding->title = $_POST['title'];
+    $finding->description = $_POST['description'];
+    $finding->severity = $_POST['severity'];
+    $finding->asset_id = (int) $_POST['asset_id'];
+
+    $this->findingService->create($finding);
+
+    header('Location: /findings');
+    exit;
     }
 }

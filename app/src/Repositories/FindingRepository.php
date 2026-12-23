@@ -17,7 +17,24 @@ class FindingRepository extends Repository
      LEFT JOIN users ON users.id = findings.assigned_to
      ORDER BY findings.deadline'
 );
-
-        return $statement->fetchAll(PDO::FETCH_CLASS, Finding::class);
+ return $statement->fetchAll(PDO::FETCH_CLASS, Finding::class);
     }
+    public function create(Finding $finding): void
+{
+    $statement = $this->pdo->prepare(
+        'INSERT INTO findings (title, description, severity, status, asset_id, deadline)
+         VALUES (:title, :description, :severity, :status, :asset_id, :deadline)'
+    );
+
+    $statement->execute([
+        'title' => $finding->title,
+        'description' => $finding->description,
+        'severity' => $finding->severity,
+        'status' => $finding->status,
+        'asset_id' => $finding->asset_id,
+        'deadline' => $finding->deadline,
+    ]);
+}
+
+       
 }

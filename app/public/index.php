@@ -20,6 +20,7 @@ $dispatcher = simpleDispatcher(function (RouteCollector $r) {
     $r->addRoute('GET', '/hello/{name}', ['App\Controllers\HelloController', 'greet']);
     $r->addRoute('GET', '/findings', ['App\Controllers\FindingController', 'index']);
     $r->addRoute('GET', '/findings/create', ['App\Controllers\FindingController', 'create']);
+    $r->addRoute('POST', '/findings', ['App\Controllers\FindingController', 'store']);
 });
 
 /**
